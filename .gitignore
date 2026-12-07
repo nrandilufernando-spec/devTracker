@@ -1,0 +1,10 @@
+frontend/node_modules/
+backend/target/
+build/
+dist/
+tools/
+*.log
+build-log.txt
+app-log.txt
+devtracker.jsa
+_to_delete/

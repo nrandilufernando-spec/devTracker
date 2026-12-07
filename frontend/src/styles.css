@@ -1,0 +1,49 @@
+/* Almost all styling comes from the stock MUI theme (see App.jsx).
+   MUI's own animations (ripples, fades, slides) are switched off there for speed;
+   these few lines give simple, cheap CSS feedback instead. */
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+code {
+  font-family: Consolas, 'Cascadia Mono', monospace;
+  font-size: 0.9em;
+}
+
+/* --- hover: a short colour fade only (cheap to draw) --- */
+.MuiButton-root,
+.MuiIconButton-root,
+.MuiToggleButton-root,
+.MuiListItemButton-root,
+.MuiPaginationItem-root,
+.MuiChip-clickable,
+.MuiCardActionArea-focusHighlight {
+  transition: background-color 120ms ease-out, color 120ms ease-out, opacity 120ms ease-out !important;
+}
+
+/* --- click: the button presses in slightly --- */
+.MuiButton-root:active:not(.Mui-disabled),
+.MuiIconButton-root:not(.MuiSwitch-switchBase):active,
+.MuiToggleButton-root:active,
+.MuiPaginationItem-root:active {
+  transform: scale(0.95);
+}
+.MuiCardActionArea-root:active .MuiCardActionArea-focusHighlight {
+  opacity: 0.1;
+}
+
+/* keyboard focus is still visible without the ripple */
+.MuiButtonBase-root.Mui-focusVisible {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+/* thin scrollbars inside the desktop window */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(127, 127, 127, 0.35); border-radius: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* clickable table rows */
+.MuiDataGrid-row { cursor: pointer; }
